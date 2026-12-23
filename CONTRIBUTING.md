@@ -57,7 +57,7 @@ The extension uses the published `lusiajs` package for the API table, the parser
 2. Keep one logical change per pull request.
 3. Use [Conventional Commits](https://www.conventionalcommits.org) for commit messages, such as `feat(completion): ...`.
 4. Run typecheck, tests and build. CI runs them too.
-5. Open the pull request into `main`. Say what changed and how you checked it.
+5. Open the pull request into `dev`. Say what changed and how you checked it.
 
 ## Updating lusiajs
 
