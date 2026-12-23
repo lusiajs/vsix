@@ -46,7 +46,7 @@ Indent the code inside `<script>` and `<style>` of a `.lusia` file by 2 spaces, 
 
 # 10. Branches
 
-Work from `main`. Only `main` and `dev` stay long-lived. Delete a branch once it is merged.
+Work from `dev`. Only `main` and `dev` stay long-lived. Delete a branch once it is merged.
 
 # 11. Worktrees
 
