@@ -257,14 +257,19 @@ describe("flow tags, events and bind-value in the grammar", () => {
     );
   });
 
-  test("NO_LAZY and NO_SSR are flow keywords", async () => {
-    const lines = await tokenizeLusia("<NO_LAZY />\n<NO_SSR />");
+  test("NO_LAZY, NO_SSR and EMBED are flow keywords", async () => {
+    const lines = await tokenizeLusia("<NO_LAZY />\n<NO_SSR />\n<EMBED />");
     expect(tokenOn(lines, 0, "NO_LAZY")?.scopes).toContain(
       "keyword.control.flow.lusia",
     );
     expect(tokenOn(lines, 1, "NO_SSR")?.scopes).toContain(
       "keyword.control.flow.lusia",
     );
+    expect(tokenOn(lines, 2, "EMBED")?.scopes).toContain(
+      "keyword.control.flow.lusia",
+    );
+    const each = await tokenizeLusia("<EACH {rows} as={row} lazy>");
+    expect(tokenOn(each, 0, "lazy")?.scopes).toContain("entity.other.attribute-name.html");
   });
 
   test("top-level head is a plain HTML tag", async () => {
