@@ -8,12 +8,14 @@ export interface FlowName {
   list?: string;
 }
 
+type FlowTag = "EACH" | "FOR" | "CATCH";
+
 interface TagBody {
   list?: string;
   attrs: Map<string, string>;
 }
 
-const OPEN_TAG = /<(EACH|FOR)(?=[\s/>])/g;
+const OPEN_TAG = /<(EACH|FOR|CATCH)(?=[\s/>])/g;
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
 
 /** The names the flow tags introduce, in document order and without duplicates. */
@@ -23,7 +25,7 @@ export function collectFlowNames(
 ): FlowName[] {
   const found = new Map<string, FlowName>();
   for (const match of masked(source, sections).matchAll(OPEN_TAG)) {
-    const name = match[1] as "EACH" | "FOR";
+    const name = match[1] as FlowTag;
     const start = match.index;
     const end = tagEnd(source, start);
     if (end === -1) break;
@@ -44,11 +46,7 @@ function masked(source: string, sections: Section[]): string {
   return chars.join("");
 }
 
-function addFlow(
-  found: Map<string, FlowName>,
-  tag: "EACH" | "FOR",
-  body: TagBody,
-): void {
+function addFlow(found: Map<string, FlowName>, tag: FlowTag, body: TagBody): void {
   if (tag === "FOR") {
     if (body.list !== undefined && IDENTIFIER.test(body.list))
       remember(found, { name: body.list, kind: "number" });
