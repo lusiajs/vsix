@@ -193,6 +193,29 @@ describe("flow tags, events and bind-value in the grammar", () => {
     expect(tokenOn(lines, 6, "img")?.scopes).toContain("entity.name.tag.html");
   });
 
+  test("the component tags, their attributes and use are never plain text", async () => {
+    const lines = await tokenizeLusia(
+      [
+        '<CONTENT id="header" />',
+        '<CONTENT_PART id="header">',
+        "</CONTENT_PART>",
+        '<COMPONENT {current} title="Hi" />',
+        '<PORTAL target="body">',
+        "</PORTAL>",
+        "<input use={focusNow} {...rest}>",
+      ].join("\n"),
+    );
+    const names = ["CONTENT", "CONTENT_PART", "CONTENT_PART", "COMPONENT", "PORTAL", "PORTAL"];
+    names.forEach((name, line) => {
+      expect(tokenOn(lines, line, name)?.scopes).toContain("keyword.control.flow.lusia");
+    });
+    for (const [line, name] of [[0, "id"], [3, "title"], [4, "target"]] as const) {
+      expect(tokenOn(lines, line, name)?.scopes).toContain("entity.other.attribute-name.html");
+    }
+    expect(tokenOn(lines, 4, '"body"')?.scopes).toContain("string.quoted.html");
+    expect(tokenOn(lines, 6, "use")?.scopes).toContain("keyword.other.animate.lusia");
+  });
+
   test("an on-attribute with an expression is an event keyword", async () => {
     const lines = await tokenizeLusia("<button onclick={increment}>x</button>");
     expect(tokenOn(lines, 0, "onclick")?.scopes).toContain(

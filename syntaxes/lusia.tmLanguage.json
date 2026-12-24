@@ -18,7 +18,7 @@
       ]
     },
     "flow-open": {
-      "begin": "(<)(IF|ELSEIF|ELSE|TRY|CATCH|EACH|FOR|CONTENT|HTML|FALLBACK|NO_LAZY|NO_SSR)(?=[\\s/>])",
+      "begin": "(<)(IF|ELSEIF|ELSE|TRY|CATCH|EACH|FOR|PORTAL|CONTENT_PART|CONTENT|COMPONENT|HTML|FALLBACK|NO_LAZY|NO_SSR)(?=[\\s/>])",
       "end": "(/?>)",
       "beginCaptures": {
         "1": { "name": "punctuation.definition.tag.begin.html" },
@@ -31,11 +31,16 @@
       "patterns": [
         { "include": "#flow-attribute" },
         { "include": "#attribute-expression" },
+        { "include": "#flow-string" },
         { "include": "#expression" }
       ]
     },
+    "flow-string": {
+      "match": "\"[^\"{]*\"|'[^'{]*'",
+      "name": "string.quoted.html"
+    },
     "flow-close": {
-      "match": "(</)(IF|TRY|EACH|FOR|HTML|FALLBACK)(\\s*>)",
+      "match": "(</)(IF|TRY|EACH|FOR|PORTAL|CONTENT_PART|COMPONENT|HTML|FALLBACK)(\\s*>)",
       "captures": {
         "1": { "name": "punctuation.definition.tag.begin.html" },
         "2": { "name": "keyword.control.flow.lusia" },
@@ -43,7 +48,7 @@
       }
     },
     "flow-attribute": {
-      "match": "(?<=\\s)(as|index|key|from|to|step)(?=\\s*=)",
+      "match": "(?<=\\s)[A-Za-z_][\\w-]*(?=\\s*(?:=|/?>|\\s))",
       "name": "entity.other.attribute-name.html"
     },
     "event-attribute": {
@@ -130,7 +135,7 @@
       "patterns": [{ "include": "#expression" }]
     },
     "motion-attribute": {
-      "match": "(?<=\\s)animate(?=\\s*(=|/?>|\\s))",
+      "match": "(?<=\\s)(?:animate(?=\\s*(=|/?>|\\s))|use(?=\\s*=\\s*\\{))",
       "name": "keyword.other.animate.lusia"
     },
     "expression": {

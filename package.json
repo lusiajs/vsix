@@ -169,7 +169,7 @@
       {
         "id": "lusiaSlot",
         "superType": "keyword",
-        "description": "Lusia slot tag: CONTENT, HTML, FALLBACK"
+        "description": "Lusia slot tag: CONTENT, CONTENT_PART, COMPONENT, PORTAL, HTML, FALLBACK"
       },
       {
         "id": "lusiaHint",
