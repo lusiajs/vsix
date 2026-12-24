@@ -152,6 +152,47 @@ describe("flow tags, events and bind-value in the grammar", () => {
     );
   });
 
+  test("TRY and CATCH are control keywords like IF and ELSE", async () => {
+    const lines = await tokenizeLusia(
+      "<TRY>\n  <Chart />\n<CATCH as={error}>\n  <p>{error.message}</p>\n</TRY>",
+    );
+    expect(tokenOn(lines, 0, "TRY")?.scopes).toContain(
+      "keyword.control.flow.lusia",
+    );
+    expect(tokenOn(lines, 2, "CATCH")?.scopes).toContain(
+      "keyword.control.flow.lusia",
+    );
+    expect(tokenOn(lines, 4, "TRY")?.scopes).toContain(
+      "keyword.control.flow.lusia",
+    );
+    expect(tokenOn(lines, 2, "as")?.scopes).toContain(
+      "entity.other.attribute-name.html",
+    );
+  });
+
+  test("CATCH has no closing tag, so markup after it stays HTML", async () => {
+    const lines = await tokenizeLusia(
+      "<TRY>\n<CATCH as={error}>\n  <p>{error.message}</p>\n</TRY>",
+    );
+    expect(tokenOn(lines, 2, "p")?.scopes).toContain("entity.name.tag.html");
+  });
+
+  test("an img with a closing tag can hold FALLBACK and CATCH", async () => {
+    const lines = await tokenizeLusia(
+      '<img src={url} alt="Cat">\n  <FALLBACK>\n    <Spinner />\n  </FALLBACK>\n  <CATCH>\n    <p>Image not found</p>\n</img>',
+    );
+    expect(tokenOn(lines, 1, "FALLBACK")?.scopes).toContain(
+      "keyword.control.flow.lusia",
+    );
+    expect(tokenOn(lines, 3, "FALLBACK")?.scopes).toContain(
+      "keyword.control.flow.lusia",
+    );
+    expect(tokenOn(lines, 4, "CATCH")?.scopes).toContain(
+      "keyword.control.flow.lusia",
+    );
+    expect(tokenOn(lines, 6, "img")?.scopes).toContain("entity.name.tag.html");
+  });
+
   test("an on-attribute with an expression is an event keyword", async () => {
     const lines = await tokenizeLusia("<button onclick={increment}>x</button>");
     expect(tokenOn(lines, 0, "onclick")?.scopes).toContain(

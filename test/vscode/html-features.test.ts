@@ -221,6 +221,41 @@ const view = { count: 1 };
     expect(await htmlDiagnostics(realHost, text)).toEqual([]);
   });
 
+  test("accepts TRY with a CATCH branch", async () => {
+    const text = `<script>
+import Chart from "./Chart.lusia";
+</script>
+<TRY>
+  <Chart />
+<CATCH as={error}>
+  <p>{error.message}</p>
+</TRY>`;
+    expect(await htmlDiagnostics(realHost, text)).toEqual([]);
+  });
+
+  test("accepts an img with a closing tag that holds FALLBACK and CATCH", async () => {
+    const text = `<script>
+import Spinner from "./Spinner.lusia";
+</script>
+<img src={url} alt="Cat">
+  <FALLBACK>
+    <Spinner />
+  </FALLBACK>
+  <CATCH>
+    <p>Image not found</p>
+</img>`;
+    expect(await htmlDiagnostics(realHost, text)).toEqual([]);
+  });
+
+  test("a plain img before an img with a CATCH keeps its own surroundings", async () => {
+    const text = `<div><img src="a.png" alt="A"></div>
+<img src={url} alt="Cat">
+  <CATCH>
+    <p>Image not found</p>
+</img>`;
+    expect(await htmlDiagnostics(realHost, text)).toEqual([]);
+  });
+
   test("reports self-closed plain tags but not Lusia tags", async () => {
     const text = `<script>import Badge from "./Badge.lusia";</script><div /><Badge /><CONTENT />`;
     expect(await htmlDiagnostics(realHost, text)).toEqual([

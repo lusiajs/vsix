@@ -159,7 +159,7 @@
       {
         "id": "lusiaBranch",
         "superType": "keyword",
-        "description": "Lusia branch tag: IF, ELSEIF, ELSE"
+        "description": "Lusia branch tag: IF, ELSEIF, ELSE, TRY, CATCH"
       },
       {
         "id": "lusiaLoop",

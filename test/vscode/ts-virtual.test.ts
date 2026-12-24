@@ -71,6 +71,13 @@ describe("virtualScript separators", () => {
 });
 
 describe("virtualScript flow names", () => {
+  test("reads the as name of a CATCH branch", () => {
+    const source = "<TRY>\n<p>{a}</p>\n<CATCH as={error}>\n<p>{error.message}</p>\n</TRY>";
+    expect(virtualScript(realHost, source).flowNames).toEqual([
+      { name: "error", kind: "item" },
+    ]);
+  });
+
   test("reads the list, item, index and for names", () => {
     const source = [
       "<EACH {rows} as={row} index={position} key={row.id}>",

@@ -23,8 +23,10 @@ const CONFIG: ConfigData = {
 
 const START_TAG = /^<([A-Za-z][\w.-]*)/;
 const NO_SELF_CLOSING = "no-self-closing";
-// ELSE and ELSEIF split an IF into branches and never close, so the checker must not see them.
-const BRANCH_TAG = /<(?:ELSEIF|ELSE)(?=[\s/>])[^>]*>/g;
+// ELSE, ELSEIF and CATCH split a block into branches and never close, so the checker must not see them.
+const BRANCH_TAG = /<(?:ELSEIF|ELSE|CATCH)(?=[\s/>])[^>]*>/g;
+// Only an img right before a FALLBACK or CATCH has a body. html-validate knows img as a tag with no content.
+const IMAGE_BLOCK = /(<img\b[^>]*>)\s*<(?:FALLBACK|CATCH)(?=[\s>])[\s\S]*?<\/img\s*>/g;
 
 let validator: Promise<HtmlValidate> | undefined;
 
@@ -62,7 +64,13 @@ function htmlValidate(): Promise<HtmlValidate> {
 
 /** The markup with section content and expressions blanked, on the same offsets and lines. */
 function markupView(host: LusiaHost, text: string): string {
-  return blankBranchTags(blankExpressions(host, blankSections(host, text)));
+  return blankBranchTags(blankImageBlocks(blankExpressions(host, blankSections(host, text))));
+}
+
+function blankImageBlocks(text: string): string {
+  return text.replace(IMAGE_BLOCK, (block, open: string) => {
+    return open + blank(block.slice(open.length), " ");
+  });
 }
 
 function blankSections(host: LusiaHost, text: string): string {
