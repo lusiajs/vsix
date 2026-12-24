@@ -70,6 +70,16 @@ describe("virtualScript separators", () => {
   });
 });
 
+describe("virtualScript spread", () => {
+  test("{...object} is checked as the object, at the same offsets", () => {
+    const source = "<p {...rest} use={[a, ...b]}>x</p>";
+    const { text } = virtualScript(realHost, source);
+    expect(text).toHaveLength(source.length);
+    expect(text).toContain("(   rest)");
+    expect(text).toContain("([a, ...b])");
+  });
+});
+
 describe("virtualScript flow names", () => {
   test("reads the as name of a CATCH branch", () => {
     const source = "<TRY>\n<p>{a}</p>\n<CATCH as={error}>\n<p>{error.message}</p>\n</TRY>";
