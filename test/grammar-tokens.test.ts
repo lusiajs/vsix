@@ -317,20 +317,12 @@ describe("flow tags, events and bind-value in the grammar", () => {
     );
   });
 
-  test("NO_LAZY, NO_SSR and OPTIONS are flow keywords", async () => {
-    const lines = await tokenizeLusia(
-      "<NO_LAZY />\n<NO_SSR />\n<OPTIONS lazy={false} ssr={false} embed />",
-    );
-    expect(tokenOn(lines, 0, "NO_LAZY")?.scopes).toContain(
+  test("OPTIONS is a flow keyword", async () => {
+    const lines = await tokenizeLusia("<OPTIONS lazy={false} ssr={false} embed />");
+    expect(tokenOn(lines, 0, "OPTIONS")?.scopes).toContain(
       "keyword.control.flow.lusia",
     );
-    expect(tokenOn(lines, 1, "NO_SSR")?.scopes).toContain(
-      "keyword.control.flow.lusia",
-    );
-    expect(tokenOn(lines, 2, "OPTIONS")?.scopes).toContain(
-      "keyword.control.flow.lusia",
-    );
-    expect(tokenOn(lines, 2, "embed")?.scopes).toContain(
+    expect(tokenOn(lines, 0, "embed")?.scopes).toContain(
       "entity.other.attribute-name.html",
     );
     const each = await tokenizeLusia("<EACH {rows} as={row} lazy>");

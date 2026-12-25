@@ -18,7 +18,7 @@
       ]
     },
     "flow-open": {
-      "begin": "(<)(IF|ELSEIF|ELSE|TRY|CATCH|EACH|FOR|PORTAL|CONTENT_AT|RENDER|CONTENT|HTML|LOADING|FALLBACK|NO_LAZY|NO_SSR|OPTIONS)(?=[\\s/>])",
+      "begin": "(<)(IF|ELSEIF|ELSE|TRY|CATCH|EACH|FOR|PORTAL|CONTENT_AT|RENDER|CONTENT|HTML|LOADING|FALLBACK|OPTIONS)(?=[\\s/>])",
       "end": "(/?>)",
       "beginCaptures": {
         "1": { "name": "punctuation.definition.tag.begin.html" },
