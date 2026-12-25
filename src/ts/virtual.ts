@@ -126,6 +126,7 @@ function renderExpressions(
     }
     chars[expression.end] = ")";
     copy(chars, source, expression.open + 1, expression.end);
+    blankSpread(chars, source, expression.open + 1);
     if (
       previous !== undefined &&
       joinable(source, previous.end, expression.open)
@@ -138,6 +139,14 @@ function renderExpressions(
     }
     previous = expression;
   }
+}
+
+/** `{...object}` in a tag is checked as the plain expression `object`. */
+function blankSpread(chars: string[], source: string, start: number): void {
+  const code = /^\s*(?=\.\.\.)/.exec(source.slice(start));
+  if (!code) return;
+  const dots = start + code[0].length;
+  chars.fill(" ", dots, dots + 3);
 }
 
 /** True when two expressions can share one parenthesized list because no `;` fits between them. */

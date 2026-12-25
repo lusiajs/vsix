@@ -256,6 +256,17 @@ import Spinner from "./Spinner.lusia";
     expect(await htmlDiagnostics(realHost, text)).toEqual([]);
   });
 
+  test("accepts the component tags and {...object}", async () => {
+    const text = `<script>import Card from "./Card.lusia";</script>
+<Card {...options}>
+  <CONTENT_PART id="header"><h2>Hi</h2></CONTENT_PART>
+  <COMPONENT {current}>x</COMPONENT>
+  <PORTAL target="body"><div {...rest} use={focusNow}>x</div></PORTAL>
+  <CONTENT id="footer" />
+</Card>`;
+    expect(await htmlDiagnostics(realHost, text)).toEqual([]);
+  });
+
   test("reports self-closed plain tags but not Lusia tags", async () => {
     const text = `<script>import Badge from "./Badge.lusia";</script><div /><Badge /><CONTENT />`;
     expect(await htmlDiagnostics(realHost, text)).toEqual([
