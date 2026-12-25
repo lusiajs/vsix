@@ -25,8 +25,8 @@ const START_TAG = /^<([A-Za-z][\w.-]*)/;
 const NO_SELF_CLOSING = "no-self-closing";
 // ELSE, ELSEIF and CATCH split a block into branches and never close, so the checker must not see them.
 const BRANCH_TAG = /<(?:ELSEIF|ELSE|CATCH)(?=[\s/>])[^>]*>/g;
-// Only an img right before a FALLBACK or CATCH has a body. html-validate knows img as a tag with no content.
-const IMAGE_BLOCK = /(<img\b[^>]*>)\s*<(?:FALLBACK|CATCH)(?=[\s>])[\s\S]*?<\/img\s*>/g;
+// Only an img right before a LOADING or FALLBACK has a body. html-validate knows img as a tag with no content.
+const IMAGE_BLOCK = /(<img\b[^>]*>)\s*<(?:LOADING|FALLBACK)(?=[\s>])[\s\S]*?<\/img\s*>/g;
 
 let validator: Promise<HtmlValidate> | undefined;
 

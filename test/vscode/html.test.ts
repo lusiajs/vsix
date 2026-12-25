@@ -11,7 +11,7 @@ function markdownOf(text: string, offset: number) {
   return hover?.kind === "markdown" ? hover : undefined;
 }
 
-const COMPONENT = `<script>
+const COMPONENT_OPEN_TAG = `<script>
 import Badge from "./Badge.lusia";
 </script>
 <Badge `;
@@ -54,7 +54,7 @@ describe("htmlCompletions", () => {
   });
 
   test("leaves tags the shared completion table owns to it", () => {
-    expect(htmlCompletions(realHost, COMPONENT, COMPONENT.length)).toEqual([]);
+    expect(htmlCompletions(realHost, COMPONENT_OPEN_TAG, COMPONENT_OPEN_TAG.length)).toEqual([]);
     expect(htmlCompletions(realHost, "<IF ", 4)).toEqual([]);
     expect(htmlCompletions(realHost, "<style ", 7)).toEqual([]);
   });

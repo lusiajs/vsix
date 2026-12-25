@@ -80,6 +80,33 @@ describe("virtualScript spread", () => {
   });
 });
 
+describe("virtualScript new attributes and tags", () => {
+  test("class:NAME and style:NAME expressions are checked as TypeScript", () => {
+    const source = '<div class:active={isOn} class:w-1/2={half} style:--gap={g}>x</div>';
+    const { text } = virtualScript(realHost, source);
+    expect(text).toHaveLength(source.length);
+    expect(text).toContain(";(isOn)");
+    expect(text).toContain(";(half)");
+    expect(text).toContain(";(g)");
+  });
+
+  test("RENDER expressions and the LOADING part of an img are checked as TypeScript", () => {
+    const source = [
+      "<RENDER {view}>x</RENDER>",
+      '<img src={u}>',
+      "  <LOADING>",
+      "    <p>{loadingText}</p>",
+      "  </LOADING>",
+      "</img>",
+    ].join("\n");
+    const { text } = virtualScript(realHost, source);
+    expect(text).toHaveLength(source.length);
+    expect(text).toContain(";(view)");
+    expect(text).toContain(";(u)");
+    expect(text).toContain(";(loadingText)");
+  });
+});
+
 describe("virtualScript flow names", () => {
   test("reads the as name of a CATCH branch", () => {
     const source = "<TRY>\n<p>{a}</p>\n<CATCH as={error}>\n<p>{error.message}</p>\n</TRY>";

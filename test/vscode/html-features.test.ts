@@ -233,25 +233,41 @@ import Chart from "./Chart.lusia";
     expect(await htmlDiagnostics(realHost, text)).toEqual([]);
   });
 
-  test("accepts an img with a closing tag that holds FALLBACK and CATCH", async () => {
+  test("accepts an img with a closing tag that holds LOADING and FALLBACK", async () => {
     const text = `<script>
 import Spinner from "./Spinner.lusia";
 </script>
 <img src={url} alt="Cat">
-  <FALLBACK>
+  <LOADING>
     <Spinner />
-  </FALLBACK>
-  <CATCH>
+  </LOADING>
+  <FALLBACK>
     <p>Image not found</p>
+  </FALLBACK>
 </img>`;
     expect(await htmlDiagnostics(realHost, text)).toEqual([]);
   });
 
-  test("a plain img before an img with a CATCH keeps its own surroundings", async () => {
+  test("accepts an img with only a LOADING or only a FALLBACK part", async () => {
+    const text = `<img src={url} alt="Cat">
+  <LOADING>
+    <p>Loading</p>
+  </LOADING>
+</img>
+<img src={other} alt="Dog">
+  <FALLBACK>
+    <p>Missing</p>
+  </FALLBACK>
+</img>`;
+    expect(await htmlDiagnostics(realHost, text)).toEqual([]);
+  });
+
+  test("a plain img before an img with a LOADING keeps its own surroundings", async () => {
     const text = `<div><img src="a.png" alt="A"></div>
 <img src={url} alt="Cat">
-  <CATCH>
-    <p>Image not found</p>
+  <LOADING>
+    <p>Loading</p>
+  </LOADING>
 </img>`;
     expect(await htmlDiagnostics(realHost, text)).toEqual([]);
   });
@@ -259,8 +275,8 @@ import Spinner from "./Spinner.lusia";
   test("accepts the component tags and {...object}", async () => {
     const text = `<script>import Card from "./Card.lusia";</script>
 <Card {...options}>
-  <CONTENT_PART id="header"><h2>Hi</h2></CONTENT_PART>
-  <COMPONENT {current}>x</COMPONENT>
+  <CONTENT_AT id="header"><h2>Hi</h2></CONTENT_AT>
+  <RENDER {current}>x</RENDER>
   <PORTAL target="body"><div {...rest} use={focusNow}>x</div></PORTAL>
   <CONTENT id="footer" />
 </Card>`;
