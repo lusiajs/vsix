@@ -169,12 +169,12 @@
       {
         "id": "lusiaSlot",
         "superType": "keyword",
-        "description": "Lusia slot tag: CONTENT, CONTENT_PART, COMPONENT, PORTAL, HTML, FALLBACK"
+        "description": "Lusia slot tag: CONTENT, CONTENT_AT, RENDER, PORTAL, HTML, LOADING, FALLBACK"
       },
       {
         "id": "lusiaHint",
         "superType": "keyword",
-        "description": "Lusia render hint tag: NO_LAZY, NO_SSR, EMBED"
+        "description": "Lusia render hint tag: NO_LAZY, NO_SSR, OPTIONS"
       }
     ]
   },
