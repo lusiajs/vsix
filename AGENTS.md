@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 This repo is the VS Code extension (`.vsix`) for `.lusia` files. It is published to the VS Code Marketplace (publisher `lusia`) and as a GitHub release.
 
@@ -42,7 +42,7 @@ Use Conventional Commits, one commit per logical change. Use full plain names an
 
 # 9. Indent script and style
 
-Indent the code inside `<script>` and `<style>` of a `.lusia` file by 2 spaces, in source files, templates and every example. The framework allows flush-left code, but this is the house style. Full example: `docs/CLAUDE.md` rule 11.
+Indent the code inside `<script>` and `<style>` of a `.lusia` file by 2 spaces, in source files, templates and every example. The framework allows flush-left code, but this is the house style. Full example: `docs/AGENTS.md` rule 11.
 
 # 10. Branches
 

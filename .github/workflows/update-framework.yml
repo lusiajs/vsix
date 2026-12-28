@@ -131,7 +131,7 @@ jobs:
 
           $note
 
-          To publish: bump the extension patch version in package.json and push a tag, see CLAUDE.md rule 5a.
+          To publish: bump the extension patch version in package.json and push a tag, see AGENTS.md rule 5a.
           EOF
 
           existing=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
